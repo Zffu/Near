@@ -131,7 +131,7 @@ public:
 	}
 
 	void add_lib_path(std::string path) {
-		this->include_paths.emplace_back(path);
+		this->lib_paths.emplace_back(path);
 	}
 
 	void bind_libs(FileSource* source) {

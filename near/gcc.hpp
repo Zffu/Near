@@ -63,6 +63,8 @@ public:
 		if(this->compile_only) command += " -c";
 	
 		if(this->warnings) command += " -Wall";
+		else command += " -w";
+		
 		if(this->extra_warnings) command += " -Wextra";
 		if(this->position_independant) command += " -fPIC";
 
@@ -79,18 +81,18 @@ public:
 			command += " -I" + path;
 		}
 
+		command += " -std=" + this->ref;
+
+		for(fs::path path : *source) {
+			command += " " + path.string();
+		}
+
 		for(std::string path : this->lib_paths) {
 			command += " -L" + path;
 		}
 
 		for(std::string lib : this->libs) {
-			command += " -I" + lib;
-		}
-
-		command += " -std=" + this->ref;
-
-		for(fs::path path : *source) {
-			command += " " + path.string();
+			command += " -l" + lib;
 		}
 
 		return command;
